@@ -12,10 +12,10 @@ import dev.tamboui.reveal.markdown.SlideDeck;
  */
 public class RevealPresenter {
 
-    public void present(Path markdownFile, TransitionStyle transition) throws Exception {
+    public void present(Path markdownFile, TransitionStyle transition, Path exportDir, boolean snapshotMode) throws Exception {
         String content = Files.readString(markdownFile);
         SlideDeck deck = new CommonmarkSlideParser().parse(content);
         RevealSession session = new RevealSession(deck);
-        new RevealTuiApp(session, transition).run();
+        new RevealTuiApp(session, transition, exportDir, snapshotMode).run();
     }
 }
