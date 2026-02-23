@@ -10,8 +10,13 @@ Reveal-style Markdown presentations in the terminal using TamboUI + TFX transiti
 - `tamboui-reveal-tui` — TUI runtime + transitions
 - `tamboui-reveal-cli` — command-line launcher
 
-## Run (planned)
+## Run (MVP)
 
 ```bash
-./gradlew :tamboui-reveal-cli:run --args="present docs/demo.md"
+./gradlew :tamboui-reveal-cli:run --args="present docs/demo.md FADE"
 ```
+
+Current MVP supports Reveal-style delimiters:
+
+- `---` horizontal slides (left/right)
+- `--` vertical sub-slides (up/down)

@@ -7,8 +7,10 @@ import org.commonmark.node.Node;
 import org.commonmark.parser.Parser;
 
 /**
- * Reveal-style split parser using `---` as horizontal delimiter.
- * Uses CommonMark parser to validate input and keep a path for AST use later.
+ * Reveal-style parser.
+ *
+ * Horizontal delimiter: `---`
+ * Vertical delimiter: `--`
  */
 public class CommonmarkSlideParser {
 
@@ -20,15 +22,26 @@ public class CommonmarkSlideParser {
             return new SlideDeck(List.of());
         }
 
-        String[] parts = (markdown == null ? "" : markdown)
-                .split("(?m)^---\\s*$");
-        List<Slide> slides = new ArrayList<>();
-        for (int i = 0; i < parts.length; i++) {
-            String trimmed = parts[i].trim();
-            if (!trimmed.isEmpty()) {
-                slides.add(new Slide(trimmed, slides.size()));
+        String[] horizontal = (markdown == null ? "" : markdown).split("(?m)^---\\s*$");
+        List<DeckSection> sections = new ArrayList<>();
+
+        for (int h = 0; h < horizontal.length; h++) {
+            String hs = horizontal[h].trim();
+            if (hs.isEmpty()) {
+                continue;
+            }
+            String[] vertical = hs.split("(?m)^--\\s*$");
+            List<Slide> slides = new ArrayList<>();
+            for (String vs : vertical) {
+                String trimmed = vs.trim();
+                if (!trimmed.isEmpty()) {
+                    slides.add(new Slide(trimmed, slides.size()));
+                }
+            }
+            if (!slides.isEmpty()) {
+                sections.add(new DeckSection(sections.size(), slides));
             }
         }
-        return new SlideDeck(slides);
+        return new SlideDeck(sections);
     }
 }

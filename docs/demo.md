@@ -12,6 +12,13 @@ Terminal-native slides with transitions.
 
 Because terminal talks deserve terminal-native decks.
 
+--
+
+## Why (sub-slide)
+
+- Up/Down should navigate vertical stack.
+- Left/Right should change horizontal section.
+
 ---
 
 # Next
